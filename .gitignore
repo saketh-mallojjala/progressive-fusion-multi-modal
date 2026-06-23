@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.h5
+*.keras
+results/*.csv
+# datasets / caches (downloaded at runtime)
+twitter_mediaeval/
+fakeddit/
+weibo/
+data/
+.venv/
+venv/
+*.zip

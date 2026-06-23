@@ -1,0 +1,46 @@
+downloaded images available: 179
+multimodal samples matched: 625 | positives: 104
+train=500 test=125
+preparing splits (reading images + tokenizing)...
+train images: (500, 224, 224, 3) test images: (125, 224, 224, 3)
+
+--- training Text Only (BERT) ---
+Epoch 1/3
+29/29 - 16s - loss: 0.5382 - accuracy: 0.7533 - val_loss: 0.4427 - val_accuracy: 0.8600 - 16s/epoch - 538ms/step
+Epoch 2/3
+29/29 - 9s - loss: 0.4711 - accuracy: 0.8289 - val_loss: 0.4204 - val_accuracy: 0.8600 - 9s/epoch - 325ms/step
+Epoch 3/3
+29/29 - 10s - loss: 0.4494 - accuracy: 0.8289 - val_loss: 0.4160 - val_accuracy: 0.8600 - 10s/epoch - 333ms/step
+
+--- training Image Only (ResNet50) ---
+Epoch 1/3
+29/29 - 11s - loss: 0.8456 - accuracy: 0.8333 - val_loss: 0.1774 - val_accuracy: 0.9800 - 11s/epoch - 368ms/step
+Epoch 2/3
+29/29 - 9s - loss: 0.2071 - accuracy: 0.9489 - val_loss: 0.0907 - val_accuracy: 0.9800 - 9s/epoch - 315ms/step
+Epoch 3/3
+29/29 - 9s - loss: 0.1948 - accuracy: 0.9489 - val_loss: 0.0613 - val_accuracy: 0.9800 - 9s/epoch - 319ms/step
+
+--- training Text+Image (Simple Fusion) ---
+Epoch 1/3
+29/29 - 25s - loss: 1.0245 - accuracy: 0.7422 - val_loss: 0.1884 - val_accuracy: 0.9400 - 25s/epoch - 874ms/step
+Epoch 2/3
+29/29 - 18s - loss: 0.5217 - accuracy: 0.8111 - val_loss: 0.1111 - val_accuracy: 0.9800 - 18s/epoch - 625ms/step
+Epoch 3/3
+29/29 - 18s - loss: 0.2992 - accuracy: 0.8933 - val_loss: 0.0735 - val_accuracy: 0.9800 - 18s/epoch - 635ms/step
+
+--- training Proposed (ResNet50+BERT+Progressive Fusion) ---
+Epoch 1/3
+29/29 - 28s - loss: 0.4466 - accuracy: 0.8311 - val_loss: 0.1839 - val_accuracy: 0.9200 - 28s/epoch - 961ms/step
+Epoch 2/3
+29/29 - 19s - loss: 0.2307 - accuracy: 0.8978 - val_loss: 0.0859 - val_accuracy: 0.9800 - 19s/epoch - 642ms/step
+Epoch 3/3
+29/29 - 19s - loss: 0.1233 - accuracy: 0.9600 - val_loss: 0.0901 - val_accuracy: 0.9800 - 19s/epoch - 663ms/step
+
+================ REAL TWITTER MULTIMODAL RESULTS ================
+                                      Model  Accuracy (%)  Precision (%)  Recall (%)  F1-score (%)
+                           Text Only (BERT)          84.0           70.6        84.0          76.7
+                      Image Only (ResNet50)          97.6           97.6        97.6          97.6
+                 Text+Image (Simple Fusion)          97.6           97.6        97.6          97.6
+Proposed (ResNet50+BERT+Progressive Fusion)          96.8           96.8        96.8          96.8
+
+(real MediaEval Twitter image+text; 500 train / 125 test; CPU; 3 epochs; seqlen 48; frozen BERT+ResNet50; ~179 unique images)

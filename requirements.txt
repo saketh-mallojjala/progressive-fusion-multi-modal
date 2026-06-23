@@ -1,0 +1,17 @@
+# Multimodal Fake-News Detection — Progressive Fusion
+# Tested on Google Colab (GPU) with Python 3.10
+# transformers 5.x DROPPED TensorFlow (no TFBertModel) — must stay on 4.x.
+tensorflow>=2.12
+tf-keras                       # legacy Keras 2 backend; required by HF TF models on TF>=2.16
+transformers>=4.30,<5
+tokenizers>=0.13
+torch                          # needed to load bert-base-uncased weights into TF (safetensors conversion); preinstalled on Colab
+opencv-python-headless>=4.7
+scikit-learn>=1.2
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+seaborn>=0.12
+tqdm>=4.65
+gdown>=4.7
+requests>=2.28
